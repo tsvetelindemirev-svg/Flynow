@@ -1,86 +1,156 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flynow — Find your next flight</title>
-<meta name="description" content="Flynow flight booking platform prototype.">
-<style>
-:root{--navy:#101d35;--blue:#2367e8;--blue2:#174fc0;--ink:#17243a;--muted:#6d7890;--line:#e6eaf1;--bg:#f4f7fb;--white:#fff;--green:#14804a}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
-header{height:74px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,22px);position:sticky;top:0;z-index:5}
-.logo{font-size:25px;font-weight:850;letter-spacing:-1.3px;color:var(--navy)}.logo span{color:var(--blue)}
-nav{display:flex;align-items:center;gap:26px;color:#526078;font-size:14px}nav a{color:inherit;text-decoration:none}.nav-right{display:flex;gap:12px;align-items:center}
-.lang{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;color:var(--ink);cursor:pointer}
-.hero{background:radial-gradient(circle at 85% 12%,#2d5794 0,transparent 28%),linear-gradient(120deg,#0d1b33,#17345f);color:#fff;padding:62px max(5vw,22px) 94px}
-.hero-inner{max-width:1120px;margin:auto}.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#b9d1ff;font-weight:750}.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.04;letter-spacing:-2px;max-width:650px;margin:17px 0 14px}.hero p{color:#d2def2;font-size:16px;margin:0;max-width:540px}
-.search-wrap{max-width:1120px;margin:-52px auto 0;padding:0 22px;position:relative;z-index:2}.search-card{background:#fff;border-radius:19px;padding:23px;box-shadow:0 18px 55px #10213c20;border:1px solid #e8edf5}
-.trip-tabs{display:flex;gap:8px;margin-bottom:18px}.tab{border:0;background:#f0f3f8;color:#526078;border-radius:9px;padding:9px 15px;font-weight:700;cursor:pointer}.tab.active{background:#e8f0ff;color:var(--blue)}
-.fields{display:grid;grid-template-columns:1.2fr 1.2fr 1fr .8fr;gap:12px}.field{border:1px solid var(--line);border-radius:11px;padding:10px 12px;min-width:0}.field label{display:block;color:var(--muted);font-size:10px;letter-spacing:1px;font-weight:800;margin-bottom:6px}.field input,.field select{width:100%;border:0;outline:0;background:transparent;color:var(--ink);font:600 14px inherit;font-size:14px;min-width:0}.search-actions{display:flex;align-items:center;justify-content:space-between;margin-top:17px;gap:12px}.hint{font-size:12px;color:var(--muted)}.primary{border:0;background:var(--blue);color:#fff;border-radius:11px;padding:14px 23px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 7px 18px #2367e833}.primary:hover{background:var(--blue2)}
-main{max-width:1120px;margin:42px auto;padding:0 22px 70px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:18px}.section-head h2{margin:0;font-size:23px;letter-spacing:-.6px}.section-head p{margin:6px 0 0;color:var(--muted);font-size:13px}
-.popular{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.destination{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;display:flex;justify-content:space-between;align-items:center}.destination strong{display:block;font-size:15px}.destination small{color:var(--muted)}.price{color:var(--blue);font-weight:850;font-size:15px}
-.results{display:none;margin-top:38px}.results.show{display:block}.result-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;margin:12px 0;display:grid;grid-template-columns:1.2fr 1fr .8fr auto;align-items:center;gap:16px}.airline{font-weight:800}.airline small{display:block;color:var(--muted);font-weight:500;margin-top:4px}.route{display:flex;align-items:center;gap:12px}.route strong{font-size:19px}.route small{display:block;color:var(--muted);font-size:11px}.route-line{height:1px;background:#b9c5d8;flex:1;position:relative}.route-line:after{content:"✈";position:absolute;left:45%;top:-10px;background:white;padding:0 5px;color:var(--blue)}.fare strong{font-size:21px}.fare small{display:block;color:var(--muted)}.select{border:0;background:#eaf1ff;color:var(--blue);border-radius:9px;padding:11px 15px;font-weight:800;cursor:pointer}
-.notice{margin-top:24px;padding:13px 15px;border-radius:10px;background:#fff8e8;color:#76551a;border:1px solid #f4e4bc;font-size:12px;line-height:1.5}
-footer{background:#0d192d;color:#d4deee;padding:30px max(5vw,22px);font-size:12px}footer .foot{max-width:1120px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer strong{font-size:18px;color:white}
-@media(max-width:760px){nav{display:none}.hero{padding-top:48px}.fields{grid-template-columns:1fr 1fr}.popular{grid-template-columns:1fr}.result-card{grid-template-columns:1fr 1fr}.route{order:2}.fare{order:3}.select{order:4}.search-actions{align-items:stretch;flex-direction:column}.primary{width:100%}}
-@media(max-width:430px){.fields{grid-template-columns:1fr}.hero h1{letter-spacing:-1.2px}.result-card{grid-template-columns:1fr}.route,.fare,.select{order:initial}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071a33">
+  <meta name="description" content="Flynow — flights, stays, car rentals and bus travel in one place.">
+  <title>Flynow — Travel, all in one place</title>
+  <style>
+    :root{--navy:#071a33;--navy2:#0d2b50;--blue:#2764e7;--cyan:#41c7d7;--ink:#15243a;--muted:#66758b;--line:#e4eaf2;--bg:#f4f7fb;--white:#fff;--shadow:0 18px 55px rgba(11,35,68,.12)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+    button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:0 24px}
+    header{background:var(--navy);color:#fff}.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:25px;font-weight:850;letter-spacing:-1px}.brandmark{width:37px;height:37px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),#3775ff);display:grid;place-items:center;box-shadow:0 8px 20px #0003}.brandmark svg{width:23px}
+    .top-actions{display:flex;align-items:center;gap:12px}.top-actions button{border:1px solid #ffffff35;background:transparent;color:#fff;border-radius:10px;padding:10px 14px;font-weight:650}.top-actions .signin{background:#fff;color:var(--navy);border-color:#fff}
+    .hero{background:radial-gradient(ellipse at 82% 18%,#194a80 0,transparent 36%),linear-gradient(120deg,#071a33,#0d3159);color:#fff;padding:56px 0 78px}
+    .eyebrow{display:inline-flex;gap:8px;align-items:center;color:#8ce5ed;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.hero h1{font-size:clamp(36px,6vw,58px);line-height:1.04;letter-spacing:-2px;max-width:700px;margin:17px 0 14px}.hero p{color:#c3d2e5;font-size:17px;line-height:1.6;margin:0;max-width:620px}
+    .booking{margin-top:-38px;position:relative}.booking-card{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:22px}
+    .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:18px;border-bottom:1px solid var(--line)}.tab{white-space:nowrap;border:0;background:#f1f5fa;color:#52637b;padding:12px 18px;border-radius:11px;font-weight:750}.tab.active{background:var(--navy);color:#fff}.tab span{margin-right:7px}
+    .form-area{padding-top:20px}.trip-options{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:17px;color:#52637b;font-size:14px}.trip-options label{display:flex;align-items:center;gap:7px}.trip-options input{accent-color:var(--blue)}
+    .fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.field{min-width:0}.field label{display:block;color:#69788c;font-size:11px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;margin:0 0 7px 3px}.field input,.field select{width:100%;height:52px;border:1px solid #dce4ef;border-radius:11px;padding:0 13px;color:var(--ink);background:#fff;outline:none}.field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2764e71a}.search-row{display:flex;justify-content:flex-end;margin-top:16px}.search-btn{border:0;border-radius:11px;background:linear-gradient(100deg,#2764e7,#397df4);color:#fff;padding:15px 28px;font-weight:800;box-shadow:0 8px 18px #2764e733}.search-btn:hover{filter:brightness(1.06)}
+    .trust{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;padding:25px 0;color:#69788c;font-size:13px}.trust span{display:flex;gap:7px;align-items:center}.trust b{color:#1c9b82}
+    main{padding:24px 0 70px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:24px 0 18px}.section-head h2{margin:0;font-size:25px;letter-spacing:-.7px}.section-head p{margin:7px 0 0;color:var(--muted);font-size:14px}.text-link{color:var(--blue);font-weight:750;text-decoration:none;font-size:14px}
+    .destinations{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.destination{position:relative;overflow:hidden;border-radius:16px;min-height:190px;background:linear-gradient(145deg,#244e75,#0e2540);color:#fff;padding:18px;display:flex;flex-direction:column;justify-content:end;isolation:isolate}.destination:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#071a33d9,transparent 75%);z-index:-1}.destination:after{content:attr(data-symbol);position:absolute;right:15px;top:12px;font-size:58px;opacity:.42;z-index:-1}.destination strong{font-size:20px}.destination small{color:#d2deed;margin-top:4px}
+    .benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}.benefit{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px}.benefit .ico{width:38px;height:38px;border-radius:12px;background:#edf3ff;display:grid;place-items:center;font-size:19px}.benefit h3{margin:13px 0 6px;font-size:16px}.benefit p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+    .notice{margin-top:30px;border:1px solid #f1dfb8;background:#fff9ed;color:#73531c;border-radius:12px;padding:13px 15px;font-size:12px;line-height:1.5}
+    footer{background:#06162b;color:#b8c6d9;padding:34px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}.footer-brand{color:#fff;font-size:20px;font-weight:850}.footer-links{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}.footer-links a{color:#b8c6d9;text-decoration:none}.copyright{font-size:12px;color:#8294ad;margin-top:17px}
+    .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#102744;color:#fff;padding:13px 18px;border-radius:12px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;max-width:calc(100% - 32px);font-size:14px;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:800px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.destinations{grid-template-columns:repeat(2,1fr)}.hero{padding:44px 0 68px}.benefits{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}}
+    @media(max-width:480px){.shell{padding:0 16px}.topbar{height:68px}.brand{font-size:22px}.top-actions button{padding:9px 10px}.top-actions .signin{display:none}.hero h1{font-size:39px}.hero p{font-size:15px}.booking-card{padding:15px;border-radius:16px}.tab{padding:11px 13px}.fields{grid-template-columns:1fr 1fr;gap:10px}.field input,.field select{height:48px;padding:0 9px;font-size:13px}.search-btn{width:100%}.destinations{gap:10px}.destination{min-height:150px;padding:14px}.trust{gap:13px;font-size:12px}}
+  </style>
 </head>
 <body>
 <header>
-  <div class="logo">fly<span>now</span></div>
-  <nav><a href="#search" data-en="Flights" data-bg="Полети">Flights</a><a href="#popular" data-en="Explore" data-bg="Открий">Explore</a><a href="#about" data-en="About us" data-bg="За нас">About us</a></nav>
-  <div class="nav-right"><button class="lang" id="langBtn">БГ</button></div>
+  <div class="shell topbar">
+    <a class="brand" href="#" aria-label="Flynow home"><span class="brandmark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 13.2 21 4l-6.9 16-3.1-6.1L3 13.2Z" stroke="white" stroke-width="1.8" stroke-linejoin="round"/><path d="m11 13.9 4.7-4.8" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg></span>flynow</a>
+    <div class="top-actions"><button id="langBtn" type="button">Български</button><button class="signin" type="button" id="accountBtn">Sign in</button></div>
+  </div>
 </header>
 <section class="hero">
-  <div class="hero-inner">
-    <div class="eyebrow" data-en="A world of possibilities" data-bg="Свят от възможности">A world of possibilities</div>
-    <h1 data-en="Your next destination starts here." data-bg="Следващата ти дестинация започва тук.">Your next destination starts here.</h1>
-    <p data-en="Search flights, compare options and get ready for your next journey." data-bg="Търси полети, сравнявай възможности и се подготви за следващото си пътуване.">Search flights, compare options and get ready for your next journey.</p>
+  <div class="shell">
+    <div class="eyebrow">✦ YOUR JOURNEY STARTS HERE</div>
+    <h1 id="heroTitle">The world is closer than you think.</h1>
+    <p id="heroText">Discover flights, places to stay, car rentals and bus journeys — all in one place.</p>
   </div>
 </section>
-<div class="search-wrap" id="search">
-  <form class="search-card" id="flightForm">
-    <div class="trip-tabs"><button type="button" class="tab active" id="roundTab" data-en="Round trip" data-bg="Двупосочен">Round trip</button><button type="button" class="tab" id="oneTab" data-en="One way" data-bg="Еднопосочен">One way</button></div>
-    <div class="fields">
-      <div class="field"><label data-en="FROM" data-bg="ОТ">FROM</label><input id="from" value="Sofia (SOF)" required></div>
-      <div class="field"><label data-en="TO" data-bg="ДО">TO</label><input id="to" value="London (LON)" required></div>
-      <div class="field"><label data-en="DEPARTURE" data-bg="ЗАМИНАВАНЕ">DEPARTURE</label><input id="depart" type="date" required></div>
-      <div class="field" id="returnField"><label data-en="RETURN" data-bg="ВРЪЩАНЕ">RETURN</label><input id="return" type="date"></div>
-      <div class="field"><label data-en="PASSENGERS" data-bg="ПЪТНИЦИ">PASSENGERS</label><select id="passengers"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
-      <div class="field"><label data-en="CABIN" data-bg="КЛАСА">CABIN</label><select id="cabin"><option value="Economy">Economy</option><option value="Premium Economy">Premium Economy</option><option value="Business">Business</option><option value="First">First</option></select></div>
+<div class="shell booking">
+  <div class="booking-card">
+    <nav class="tabs" aria-label="Travel categories">
+      <button class="tab active" data-tab="flights"><span>✈</span><span data-en="Flights" data-bg="Самолети">Flights</span></button>
+      <button class="tab" data-tab="stays"><span>⌂</span><span data-en="Stays" data-bg="Нощувки">Stays</span></button>
+      <button class="tab" data-tab="cars"><span>▰</span><span data-en="Cars" data-bg="Коли">Cars</span></button>
+      <button class="tab" data-tab="bus"><span>▤</span><span data-en="Bus" data-bg="Автобуси">Bus</span></button>
+    </nav>
+    <div class="form-area">
+      <div class="trip-options" id="tripOptions">
+        <label><input type="radio" name="trip" value="round" checked> <span data-en="Round trip" data-bg="Отиване и връщане">Round trip</span></label>
+        <label><input type="radio" name="trip" value="oneway"> <span data-en="One way" data-bg="Еднопосочен">One way</span></label>
+      </div>
+      <form id="searchForm">
+        <div class="fields" id="fields">
+          <div class="field"><label for="from" data-en="From" data-bg="От">From</label><input id="from" placeholder="City or airport" autocomplete="off" required></div>
+          <div class="field"><label for="to" data-en="To" data-bg="До">To</label><input id="to" placeholder="Where to?" autocomplete="off" required></div>
+          <div class="field"><label for="depart" data-en="Departure" data-bg="Заминаване">Departure</label><input id="depart" type="date" required></div>
+          <div class="field" id="returnField"><label for="return" data-en="Return" data-bg="Връщане">Return</label><input id="return" type="date"></div>
+          <div class="field"><label for="people" data-en="Passengers" data-bg="Пътници">Passengers</label><select id="people"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+          <div class="field" id="cabinField"><label for="cabin" data-en="Cabin class" data-bg="Класа">Cabin class</label><select id="cabin"><option value="Economy">Economy</option><option value="Premium Economy">Premium Economy</option><option value="Business">Business</option><option value="First">First</option></select></div>
+        </div>
+        <div class="search-row"><button class="search-btn" id="searchBtn" type="submit">Search flights →</button></div>
+      </form>
     </div>
-    <div class="search-actions"><span class="hint" data-en="Prototype preview — sample results only, not live fares." data-bg="Демо версия — примерни резултати, не са реални цени.">Prototype preview — sample results only, not live fares.</span><button class="primary" type="submit" data-en="Search flights →" data-bg="Търси полети →">Search flights →</button></div>
-  </form>
+  </div>
 </div>
-<main>
-  <section id="results" class="results">
-    <div class="section-head"><div><h2 data-en="Available sample flights" data-bg="Примерни полети">Available sample flights</h2><p id="routeLabel">Sofia → London</p></div></div>
-    <div class="result-card"><div class="airline">SkyWays <small>Direct · Sample offer</small></div><div class="route"><div><strong>09:15</strong><small>SOF</small></div><div class="route-line"></div><div><strong>11:05</strong><small>LON</small></div></div><div class="fare"><strong>€129</strong><small>per passenger · sample</small></div><button class="select" type="button" data-en="View details" data-bg="Детайли" onclick="demoAlert()">View details</button></div>
-    <div class="result-card"><div class="airline">EuroConnect <small>1 stop · Sample offer</small></div><div class="route"><div><strong>13:40</strong><small>SOF</small></div><div class="route-line"></div><div><strong>17:25</strong><small>LON</small></div></div><div class="fare"><strong>€98</strong><small>per passenger · sample</small></div><button class="select" type="button" data-en="View details" data-bg="Детайли" onclick="demoAlert()">View details</button></div>
-    <div class="notice" data-en="Demo only: these are fictional sample offers. No live airline inventory, booking, payment or ticket issuance is connected yet." data-bg="Само демонстрация: това са примерни оферти. Все още няма връзка с реални наличности, резервации, плащания или издаване на билети.">Demo only: these are fictional sample offers. No live airline inventory, booking, payment or ticket issuance is connected yet.</div>
-  </section>
-  <section id="popular" style="margin-top:40px">
-    <div class="section-head"><div><h2 data-en="Popular destinations" data-bg="Популярни дестинации">Popular destinations</h2><p data-en="A little inspiration for your next trip." data-bg="Малко вдъхновение за следващото ти пътуване.">A little inspiration for your next trip.</p></div></div>
-    <div class="popular">
-      <div class="destination"><div><strong>London 🇬🇧</strong><small>Culture, food & city life</small></div><span class="price">Explore</span></div>
-      <div class="destination"><div><strong>Rome 🇮🇹</strong><small>History & la dolce vita</small></div><span class="price">Explore</span></div>
-      <div class="destination"><div><strong>Barcelona 🇪🇸</strong><small>Sun, architecture & beaches</small></div><span class="price">Explore</span></div>
-    </div>
-  </section>
-  <section id="about" style="margin-top:40px"><div class="notice" style="background:#edf3ff;border-color:#dbe7ff;color:#344a70"><strong>Flynow prototype.</strong> This first build demonstrates the interface and search interaction. Real flight search and ticket sales will be enabled only after provider approval, API integration, payment setup and legal checks.</div></section>
+<div class="shell trust">
+  <span><b>✓</b> <span data-en="One place for every journey" data-bg="Всичко за пътуването на едно място">One place for every journey</span></span>
+  <span><b>✓</b> <span data-en="Simple and clear search" data-bg="Лесно и удобно търсене">Simple and clear search</span></span>
+  <span><b>✓</b> <span data-en="Built for travellers worldwide" data-bg="Създаден за пътешественици по света">Built for travellers worldwide</span></span>
+</div>
+<main class="shell">
+  <div class="section-head"><div><h2 id="destTitle">Popular destinations</h2><p id="destSub">A little inspiration for your next trip.</p></div><a class="text-link" href="#searchForm" id="exploreLink">Explore trips →</a></div>
+  <div class="destinations">
+    <article class="destination" data-symbol="🏛️"><strong>Rome</strong><small>Italy · Culture & history</small></article>
+    <article class="destination" data-symbol="🌉"><strong>Istanbul</strong><small>Türkiye · A city between worlds</small></article>
+    <article class="destination" data-symbol="🌊"><strong>Barcelona</strong><small>Spain · Sun & architecture</small></article>
+    <article class="destination" data-symbol="🏙️"><strong>London</strong><small>United Kingdom · City escape</small></article>
+  </div>
+  <div class="section-head"><div><h2 id="whyTitle">Travel made simpler</h2><p id="whySub">The essentials for planning your journey, together.</p></div></div>
+  <div class="benefits">
+    <article class="benefit"><div class="ico">✈️</div><h3 id="b1title">Flights</h3><p id="b1text">Compare routes and plan your next flight with a clear, simple search.</p></article>
+    <article class="benefit"><div class="ico">🏨</div><h3 id="b2title">Stays</h3><p id="b2text">Find the right place to stay, from city hotels to relaxing getaways.</p></article>
+    <article class="benefit"><div class="ico">🚗</div><h3 id="b3title">Cars & buses</h3><p id="b3text">Bring the rest of your journey together with ground transport options.</p></article>
+  </div>
+  <div class="notice" id="notice"><strong>Early version:</strong> Flynow is currently a design prototype. Search forms are for demonstration only; live availability, reservations and payments are not connected yet. No booking or payment can be made through this page.</div>
 </main>
-<footer><div class="foot"><div><strong>fly<span style="color:#75a7ff">now</span></strong><div style="margin-top:7px">Your next destination starts here.</div></div><div>© 2026 Flynow · Prototype preview</div></div></footer>
+<footer><div class="shell"><div class="footer-inner"><div class="footer-brand">flynow</div><nav class="footer-links"><a href="#searchForm">Flights</a><a href="#searchForm">Stays</a><a href="#searchForm">Cars</a><a href="#searchForm">Bus</a><a href="mailto:hello@flynow.example">Contact</a></nav></div><div class="copyright">© 2026 Flynow. All rights reserved.</div></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
-let lang='en', trip='round';
-const $=id=>document.getElementById(id);
-function setLang(){document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset[lang]);$('langBtn').textContent=lang==='en'?'БГ':'EN';}
-$('langBtn').addEventListener('click',()=>{lang=lang==='en'?'bg':'en';setLang()});
-$('oneTab').addEventListener('click',()=>{trip='one';$('oneTab').classList.add('active');$('roundTab').classList.remove('active');$('returnField').style.display='none'});
-$('roundTab').addEventListener('click',()=>{trip='round';$('roundTab').classList.add('active');$('oneTab').classList.remove('active');$('returnField').style.display='block'});
-const today=new Date();today.setDate(today.getDate()+7);$('depart').value=today.toISOString().slice(0,10);const ret=new Date(today);ret.setDate(ret.getDate()+7);$('return').value=ret.toISOString().slice(0,10);
-$('flightForm').addEventListener('submit',e=>{e.preventDefault();$('routeLabel').textContent=$('from').value+' → '+$('to').value+' · '+$('passengers').value+' passenger(s)';$('results').classList.add('show');$('results').scrollIntoView({behavior:'smooth'});});
-function demoAlert(){alert(lang==='en'?'This is a prototype. Live booking will be added after the flight provider and payment integrations are approved.':'Това е демо версия. Реалните резервации ще бъдат добавени след одобрение на доставчика и платежната интеграция.')}
+(() => {
+  const $ = id => document.getElementById(id);
+  let currentTab = "flights", language = "en";
+  const config = {
+    flights:{button:["Search flights →","Търси полети →"],from:["From","От"],to:["To","До"],start:["Departure","Заминаване"],end:["Return","Връщане"],placeholder:["City or airport","Град или летище"],destination:["Where to?","Накъде?"],showTrip:true,showPeople:true,showCabin:true},
+    stays:{button:["Search stays →","Търси настаняване →"],from:["Destination","Дестинация"],to:["Guests","Гости"],start:["Check-in","Настаняване"],end:["Check-out","Напускане"],placeholder:["City, area or hotel","Град, район или хотел"],destination:["Number of guests","Брой гости"],showTrip:false,showPeople:false,showCabin:false},
+    cars:{button:["Search cars →","Търси автомобили →"],from:["Pick-up location","Място на получаване"],to:["Drop-off location","Място на връщане"],start:["Pick-up date","Дата на получаване"],end:["Drop-off date","Дата на връщане"],placeholder:["City or airport","Град или летище"],destination:["Same or different location","Същото или друго място"],showTrip:false,showPeople:false,showCabin:false},
+    bus:{button:["Search buses →","Търси автобуси →"],from:["From","От"],to:["To","До"],start:["Departure","Заминаване"],end:["Return","Връщане"],placeholder:["Departure city","Град на тръгване"],destination:["Arrival city","Град на пристигане"],showTrip:true,showPeople:true,showCabin:false}
+  };
+  const setText=(id,en,bg)=>$(id).textContent=language==="en"?en:bg;
+  function showTab(tab){
+    currentTab=tab;
+    document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+    const c=config[tab], bg=language==="bg"?1:0;
+    $("tripOptions").style.display=c.showTrip?"flex":"none";
+    $("cabinField").style.display=c.showCabin?"block":"none";
+    $("returnField").style.display="block";
+    $("from").placeholder=c.placeholder[bg];$("to").placeholder=c.destination[bg];
+    $("searchBtn").textContent=c.button[bg];
+    document.querySelector('label[for="from"]').textContent=c.from[bg];
+    document.querySelector('label[for="to"]').textContent=c.to[bg];
+    document.querySelector('label[for="depart"]').textContent=c.start[bg];
+    document.querySelector('label[for="return"]').textContent=c.end[bg];
+    $("people").parentElement.style.display=c.showPeople?"block":"none";
+  }
+  document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+  document.querySelectorAll('input[name="trip"]').forEach(r=>r.addEventListener("change",()=>{$("returnField").style.display=r.value==="oneway"&&r.checked?"none":"block";}));
+  function toggleLanguage(){
+    language=language==="en"?"bg":"en";$("langBtn").textContent=language==="en"?"Български":"English";
+    document.documentElement.lang=language;
+    setText("heroTitle","The world is closer than you think.","Светът е по-близо, отколкото си мислиш.");
+    setText("heroText","Discover flights, places to stay, car rentals and bus journeys — all in one place.","Открий самолетни билети, места за настаняване, коли под наем и автобусни пътувания — на едно място.");
+    setText("destTitle","Popular destinations","Популярни дестинации");setText("destSub","A little inspiration for your next trip.","Малко вдъхновение за следващото ти пътуване.");
+    setText("whyTitle","Travel made simpler","Пътуването става по-лесно");setText("whySub","The essentials for planning your journey, together.","Всичко важно за планирането на пътуването — заедно.");
+    setText("b1title","Flights","Самолетни билети");setText("b1text","Compare routes and plan your next flight with a clear, simple search.","Сравнявай маршрути и планирай следващия си полет с лесно търсене.");
+    setText("b2title","Stays","Настаняване");setText("b2text","Find the right place to stay, from city hotels to relaxing getaways.","Открий подходящо място — от градски хотели до спокойни почивки.");
+    setText("b3title","Cars & buses","Коли и автобуси");setText("b3text","Bring the rest of your journey together with ground transport options.","Организирай останалата част от пътуването с наземен транспорт.");
+    $("notice").innerHTML=language==="en"?"<strong>Early version:</strong> Flynow is currently a design prototype. Search forms are for demonstration only; live availability, reservations and payments are not connected yet. No booking or payment can be made through this page.":"<strong>Ранна версия:</strong> Flynow в момента е дизайнерски прототип. Формите за търсене са само демонстрационни; все още няма свързани реални наличности, резервации или плащания. През тази страница не може да се направи резервация или плащане.";
+    document.querySelectorAll("[data-en]").forEach(el=>el.textContent=el.dataset[language]);
+    showTab(currentTab);
+  }
+  $("langBtn").addEventListener("click",toggleLanguage);
+  $("accountBtn").addEventListener("click",()=>notify(language==="en"?"Accounts will be added in a future version.":"Потребителските профили ще бъдат добавени в следваща версия."));
+  $("searchForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    const from=$("from").value.trim(),to=$("to").value.trim();
+    if(!from||!to){notify(language==="en"?"Please complete the required fields.":"Моля, попълни задължителните полета.");return;}
+    const names={flights:["flight search","търсене на полети"],stays:["stay search","търсене на настаняване"],cars:["car search","търсене на автомобили"],bus:["bus search","търсене на автобуси"]};
+    notify(language==="en"?`Demo only: ${names[currentTab][0]} from ${from} to ${to}. No live results yet.`:`Само демо: ${names[currentTab][1]} от ${from} до ${to}. Все още няма реални резултати.`);
+  });
+  let toastTimer;function notify(message){$("toast").textContent=message;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),3800);}
+  const today=new Date();const local=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  $("depart").min=local;$("return").min=local;$("depart").value=local;
+  $("depart").addEventListener("change",()=>{$("return").min=$("depart").value;if($("return").value&&$("return").value<$("depart").value)$("return").value=$("depart").value;});
+  showTab("flights");
+})();
 </script>
 </body>
 </html>
